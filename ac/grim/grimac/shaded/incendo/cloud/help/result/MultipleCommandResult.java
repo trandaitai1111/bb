@@ -1,0 +1,24 @@
+package ac.grim.grimac.shaded.incendo.cloud.help.result;
+
+import ac.grim.grimac.shaded.incendo.cloud.help.HelpQuery;
+import java.util.List;
+import org.apiguardian.api.API;
+import org.apiguardian.api.API.Status;
+import org.checkerframework.checker.nullness.qual.NonNull;
+import org.immutables.value.Value.Immutable;
+
+@API(
+   status = Status.STABLE
+)
+@Immutable
+public interface MultipleCommandResult<C> extends HelpQueryResult<C> {
+   static <C> @NonNull MultipleCommandResult<C> of(final @NonNull HelpQuery<C> query, final @NonNull String longestPath, final @NonNull List<@NonNull String> childSuggestions) {
+      return MultipleCommandResultImpl.of(query, longestPath, childSuggestions);
+   }
+
+   @NonNull HelpQuery<C> query();
+
+   @NonNull String longestPath();
+
+   @NonNull List<@NonNull String> childSuggestions();
+}

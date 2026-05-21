@@ -1,0 +1,26 @@
+package ac.grim.grimac.shaded.kyori.adventure.builder;
+
+import ac.grim.grimac.shaded.jetbrains.annotations.Contract;
+import ac.grim.grimac.shaded.jetbrains.annotations.NotNull;
+import ac.grim.grimac.shaded.jetbrains.annotations.Nullable;
+import java.util.function.Consumer;
+
+@FunctionalInterface
+public interface AbstractBuilder<R> {
+   @Contract(
+      mutates = "param1"
+   )
+   static <R, B extends AbstractBuilder<R>> @NotNull R configureAndBuild(final @NotNull B builder, final @Nullable Consumer<? super B> consumer) {
+      if (consumer != null) {
+         consumer.accept(builder);
+      }
+
+      return (R)builder.build();
+   }
+
+   @Contract(
+      value = "-> new",
+      pure = true
+   )
+   @NotNull R build();
+}

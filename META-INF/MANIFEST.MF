@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+paperweight-mappings-namespace: mojang
+Class-Path: common-2.3.74-fdd734a.jar packetevents-api-2.12.2+22c9961-SN
+ APSHOT.jar cloud-processors-requirements-1.0.0-rc.1.jar cloud-annotatio
+ ns-2.0.0.jar cloud-core-2.0.0.jar configuralize-1.4.1-slim.jar snakeyam
+ l-2.2.jar fastutil-8.5.15.jar adventure-api-4.23.0.jar adventure-key-4.
+ 23.0.jar adventure-text-minimessage-4.23.0.jar annotations-24.1.0.jar H
+ ikariCP-7.0.2.jar grim-internal-1.5.0.3-10fed42.jar GrimAPI-1.5.0.3-10f
+ ed42.jar cloud-services-2.0.0.jar dynamics-4.0.jar json-simple-1.1.1.ja
+ r slf4j-api-2.0.17.jar disruptor-3.4.4.jar geantyref-1.3.15.jar fluent-
+ 2.0.jar examination-string-1.3.0.jar examination-api-1.3.0.jar
+Multi-Release: true
+

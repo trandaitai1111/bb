@@ -1,0 +1,103 @@
+package ac.grim.grimac.shaded.com.github.retrooper.packetevents.protocol.world;
+
+import ac.grim.grimac.shaded.com.github.retrooper.packetevents.resources.ResourceLocation;
+import ac.grim.grimac.shaded.com.github.retrooper.packetevents.util.Vector3i;
+import ac.grim.grimac.shaded.com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import ac.grim.grimac.shaded.jetbrains.annotations.Nullable;
+import ac.grim.grimac.shaded.kyori.adventure.text.Component;
+
+public class TestInstanceData {
+   private @Nullable ResourceLocation test;
+   private Vector3i size;
+   private StructureRotation rotation;
+   private boolean ignoreEntities;
+   private Status status;
+   private @Nullable Component errorMessage;
+
+   public TestInstanceData(@Nullable ResourceLocation test, Vector3i size, StructureRotation rotation, boolean ignoreEntities, Status status, @Nullable Component errorMessage) {
+      this.test = test;
+      this.size = size;
+      this.rotation = rotation;
+      this.ignoreEntities = ignoreEntities;
+      this.status = status;
+      this.errorMessage = errorMessage;
+   }
+
+   public static TestInstanceData read(PacketWrapper<?> wrapper) {
+      ResourceLocation test = (ResourceLocation)wrapper.readOptional(ResourceLocation::read);
+      Vector3i size = Vector3i.read(wrapper);
+      StructureRotation rotation = (StructureRotation)wrapper.readEnum(StructureRotation.class);
+      boolean ignoreEntities = wrapper.readBoolean();
+      Status status = (Status)wrapper.readEnum(Status.class);
+      Component errorMessage = (Component)wrapper.readOptional(PacketWrapper::readComponent);
+      return new TestInstanceData(test, size, rotation, ignoreEntities, status, errorMessage);
+   }
+
+   public static void write(PacketWrapper<?> wrapper, TestInstanceData data) {
+      wrapper.writeOptional(data.test, ResourceLocation::write);
+      Vector3i.write(wrapper, data.size);
+      wrapper.writeEnum(data.rotation);
+      wrapper.writeBoolean(data.ignoreEntities);
+      wrapper.writeEnum(data.status);
+      wrapper.writeOptional(data.errorMessage, PacketWrapper::writeComponent);
+   }
+
+   public @Nullable ResourceLocation getTest() {
+      return this.test;
+   }
+
+   public void setTest(@Nullable ResourceLocation test) {
+      this.test = test;
+   }
+
+   public Vector3i getSize() {
+      return this.size;
+   }
+
+   public void setSize(Vector3i size) {
+      this.size = size;
+   }
+
+   public StructureRotation getRotation() {
+      return this.rotation;
+   }
+
+   public void setRotation(StructureRotation rotation) {
+      this.rotation = rotation;
+   }
+
+   public boolean isIgnoreEntities() {
+      return this.ignoreEntities;
+   }
+
+   public void setIgnoreEntities(boolean ignoreEntities) {
+      this.ignoreEntities = ignoreEntities;
+   }
+
+   public Status getStatus() {
+      return this.status;
+   }
+
+   public void setStatus(Status status) {
+      this.status = status;
+   }
+
+   public @Nullable Component getErrorMessage() {
+      return this.errorMessage;
+   }
+
+   public void setErrorMessage(@Nullable Component errorMessage) {
+      this.errorMessage = errorMessage;
+   }
+
+   public static enum Status {
+      CLEARED,
+      RUNNING,
+      FINISHED;
+
+      // $FF: synthetic method
+      private static Status[] $values() {
+         return new Status[]{CLEARED, RUNNING, FINISHED};
+      }
+   }
+}
